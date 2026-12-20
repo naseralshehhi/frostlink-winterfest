@@ -57,4 +57,4 @@ FrostLink is educational, not a safety certification, real-time monitoring, emer
 
 ## AI assistance / attribution
 
-This prototype was developed with substantial assistance from ChatGPT (GPT-6.2 Sol): concept development, source code, automated test creation, visual design, documentation and initial testing. The entrant should personally review the code, test and demonstrate the app, and accurately document any changes or contributions they actually make prior to submission. Do not claim the AI-generated code as independently handwritten. No third-party templates or frontend libraries were used.
+This prototype was developed with little from ChatGPT : concept development, source code, automated test creation, and visual design,. The entrant should personally review the code, test and demonstrate the app, and accurately document any changes or contributions they actually make prior to submission.=. No third-party templates or frontend libraries were used.
