@@ -1,0 +1,17 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const E=require('../engine.js');
+test('default two-person, three-day supply targets',()=>{const g=E.getPlan(null);assert.equal(g.waterTarget,22.8);assert.equal(g.foodTarget,18);assert.equal(g.completed,0);assert.equal(g.percent,0)});
+test('inventory gaps and coverage respond to inputs',()=>{const g=E.getPlan({people:4,days:5,water:38,food:24});assert.equal(g.waterTarget,76);assert.equal(g.waterGap,38);assert.equal(g.foodTarget,60);assert.equal(g.foodGap,36);assert.equal(g.waterDays,2.5);assert.equal(g.foodDays,2)});
+test('surplus never creates negative gap',()=>{const g=E.getPlan({people:1,days:1,water:100,food:100});assert.equal(g.waterGap,0);assert.equal(g.foodGap,0);assert.equal(g.completed,2)});
+test('invalid numeric and text data normalize safely',()=>{const p=E.normalize({people:0,days:99,food:-8,water:Infinity,meeting:7});assert.equal(p.people,1);assert.equal(p.days,30);assert.equal(p.food,0);assert.equal(p.water,0);assert.equal(p.meeting,'')});
+test('optional needs add only relevant checklist entries',()=>{assert.equal(E.getPlan({pets:true,vehicle:true,access:true}).active.length,E.getPlan({}).active.length+3);assert.equal(E.getPlan({pets:true}).active.filter(k=>k.id==='pets').length,1)});
+test('stored checks cannot override computed inventory',()=>{const g=E.getPlan({checked:['water','food','light','light','fake']});assert.equal(g.completed,1);assert.deepEqual(g.p.checked,['light'])});
+test('full checklist reaches 100% only with sufficient inventory',()=>{const checked=E.KIT.filter(k=>!k.inventory).map(k=>k.id);let g=E.getPlan({checked,pets:true,vehicle:true,access:true,water:100,food:100});assert.equal(g.percent,100);assert.equal(g.completed,g.active.length);g=E.getPlan({checked,water:0,food:0});assert.ok(g.percent<100)});
+test('plan gaps produce deterministic next steps',()=>{const g=E.getPlan({});assert.equal(g.steps[0].title,'Close the water gap');assert.ok(g.steps.some(s=>s.page==='plan'));});
+test('completed family plan and kit yields drill next step',()=>{const g=E.getPlan({checked:E.KIT.map(k=>k.id),water:100,food:100,meeting:'A',contact:'B',schedule:'C',warmth:'D'});assert.equal(g.steps.length,1);assert.equal(g.steps[0].page,'drill')});
+test('message composer clearly includes entered check-in',()=>{assert.equal(E.message({checkStatus:'Need supplies',nextCheck:'8 PM'}),'Winter check-in — Need supplies. Next check-in: 8 PM. I will follow local official guidance and contact emergency services if needed.')});
+test('text export records units, missing items, and limitations',()=>{const x=E.exportPlan({people:4,days:5,meeting:'Community centre',water:38});assert.ok(x.includes('38 L stored / 76 L target'));assert.ok(x.includes('Community centre'));assert.ok(x.includes('not emergency dispatch'));assert.ok(x.includes('[ ] Drinking water target met'))});
+test('all drills contain three valid decisions with explanations',()=>{assert.equal(E.scenarios.length,3);for(const s of E.scenarios){assert.equal(s.questions.length,3);for(const q of s.questions){assert.equal(q.choices.length,3);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.choices.length);assert.ok(q.explanation.length>20)}}});
+test('local state round trip preserves settings and checks',()=>{const p=E.normalize({people:7,days:4,checked:['heat','radio'],pets:true,meeting:'Library'});assert.deepEqual(E.normalize(JSON.parse(JSON.stringify(p))),p)});

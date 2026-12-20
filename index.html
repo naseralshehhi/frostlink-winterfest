@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d3c"><meta name="description" content="FrostLink is a private, offline-ready winter storm planning tool.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css"><title>FrostLink · Winter readiness</title>
+<script src="./engine.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">✳</span><span>FrostLink<small>WINTER READINESS</small></span></a>
+<div class="navgroup"><p class="eyebrow">WORKSPACE</p>
+<nav aria-label="Main navigation">
+<a href="#overview" data-page="overview"><span>⌂</span> Overview</a>
+<a href="#supplies" data-page="supplies"><span>▤</span> Supply planner</a>
+<a href="#plan" data-page="plan"><span>▧</span> Family plan</a>
+<a href="#drill" data-page="drill"><span>◈</span> Storm drill</a>
+<a href="#guide" data-page="guide"><span>◎</span> Safety guide</a>
+</nav></div>
+<div class="sidebarbottom"><div class="offline-stamp"><span class="status-dot" id="offline-dot"></span><div><b id="offline-status">Checking offline access…</b><small id="offline-detail">Preparing local storage</small></div></div><p>No account needed. Your plan stays in this browser.</p></div>
+</aside>
+<main id="main" tabindex="-1">
+<header class="topbar"><div class="crumb"><span>FrostLink</span><span class="slash">/</span><b id="crumb">Overview</b></div><div class="topactions"><span id="network" class="connection">Connection available</span><button class="subtle" id="export-top">Export plan</button></div></header>
+<div class="notice" role="note"><span class="notice-mark">!</span><span><b>Planning tool, not an emergency service.</b> In immediate danger, contact local emergency services. Follow official warnings and instructions.</span></div>
+<section id="overview" class="page">
+<div class="headline"><div><div class="eyebrow petrol">HOUSEHOLD PREPAREDNESS</div><h1>Ready before the storm.</h1><p>Build a practical winter plan that stays available when connectivity fails.</p></div><button class="primary" data-go="plan">Build my plan</button></div>
+<div class="hero"><div class="hero-copy"><div class="tag">WINTER STORM PLANNER</div><h2>Make a plan.<br>Keep it close.</h2><p>Prepare for extreme cold, outages and disruptions with a tailored household checklist and a portable plan.</p><button class="light-btn" data-go="supplies">Review supplies</button></div><div class="hero-art" role="img" aria-label="A stylized winter home with warm lights and snowy mountains"><div class="moon"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="snow"></div><div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div><div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><div class="snowwave"></div><div class="flakes">·　　✳　　　·<br>　·　　　·　　✳</div></div></div>
+<div class="sectionhead"><h2>Your readiness</h2><span class="muted" id="overview-context">Household · 3-day plan</span></div>
+<div class="stats">
+<article class="card metric"><div class="metric-label">Checklist progress</div><div class="metric-value" id="metric-check">0%</div><div class="bar"><i id="check-bar"></i></div><small id="check-detail">No items marked ready</small></article>
+<article class="card metric"><div class="metric-label">Water coverage</div><div class="metric-value" id="water-metric">0 <em>days</em></div><div class="bar"><i id="water-bar"></i></div><small id="water-detail">Set your stored water</small></article>
+<article class="card metric"><div class="metric-label">Food coverage</div><div class="metric-value" id="food-metric">0 <em>days</em></div><div class="bar"><i id="food-bar"></i></div><small id="food-detail">Set your stored meals</small></article>
+</div>
+<div class="overview-grid"><article class="card"><div class="card-header"><div><h2>Next steps</h2><p>Based on your current plan</p></div><span class="pill">PERSONALIZED</span></div><div id="next-steps"></div></article>
+<article class="card exercise-intro"><div class="card-header"><div><h2>Practice before it happens</h2><p>Interactive tabletop exercises</p></div><span class="pill blue">SIMULATION</span></div><div class="drill-preview"><div class="mini-icon">⚡</div><div><b>Winter power outage</b><p>Heating and communications disrupted.</p></div></div><div class="drill-preview"><div class="mini-icon">❄</div><div><b>Severe snowstorm</b><p>Road travel and supply deliveries limited.</p></div></div><button class="secondary full" data-go="drill">Start a storm drill</button></article></div>
+</section>
+<section id="supplies" class="page" hidden>
+<div class="headline"><div><div class="eyebrow petrol">PREPARE</div><h1>Supply planner</h1><p>Calculate planning targets and keep track of the essentials you have ready.</p></div></div>
+<div class="two-col">
+<article class="card"><div class="card-header"><div><h2>Household & inventory</h2><p>Change quantities to update targets instantly.</p></div></div>
+<div class="field-grid"><label>People <input type="number" id="people" min="1" max="30" step="1" inputmode="numeric"></label><label>Planning days <input type="number" id="days" min="1" max="30" step="1" inputmode="numeric"></label><label>Water stored (litres) <input type="number" id="water" min="0" max="10000" step="0.1" inputmode="decimal"></label><label>Meals available (servings) <input type="number" id="food" min="0" max="10000" step="1" inputmode="numeric"></label></div>
+<div class="field-caption">Water target uses approximately 3.8 L per person per day. Meals use a planning assumption of three servings per person per day, not a dietary recommendation. Adjust for individual needs, pets and local conditions.</div>
+<div class="summary-panel" id="supply-summary" aria-live="polite"></div></article>
+<article class="card"><div class="card-header"><div><h2>Tailor the checklist</h2><p>Only select needs that apply to your household.</p></div></div><div class="togglelist">
+<label class="checkrow"><input id="pets" type="checkbox"><span><b>Pets</b><small>Food, water and a transport plan.</small></span></label>
+<label class="checkrow"><input id="access" type="checkbox"><span><b>Accessibility or power-dependent needs</b><small>Backup arrangements with a qualified provider.</small></span></label>
+<label class="checkrow"><input id="vehicle" type="checkbox"><span><b>Vehicle available</b><small>Winter roadside emergency supplies.</small></span></label></div>
+<p class="field-caption">No medical details, location or contact information are required.</p></article></div>
+<article class="card checklist"><div class="card-header"><div><h2>Emergency kit checklist</h2><p>Mark each item when it is ready; your choices are saved on this device.</p></div><span class="pill" id="kit-count"></span></div><div id="kit"></div></article>
+</section>
+<section id="plan" class="page" hidden>
+<div class="headline"><div><div class="eyebrow petrol">CONNECT</div><h1>Family plan</h1><p>Agree on a few simple arrangements before communications become unreliable.</p></div><button class="primary" id="export-plan">Download plan</button></div>
+<div class="two-col"><article class="card"><div class="card-header"><div><h2>Plan details</h2><p>Use general descriptions instead of sensitive details.</p></div></div>
+<div class="field-stack"><label>Meeting place or fallback location<input id="meeting" type="text" maxlength="120" placeholder="e.g. designated community centre"></label><label>Out-of-area contact arrangement<input id="contact" type="text" maxlength="120" placeholder="e.g. agreed family contact"></label><label>Check-in schedule<input id="schedule" type="text" maxlength="120" placeholder="e.g. morning and evening if safe"></label><label>Backup warmth arrangement<input id="warmth" type="text" maxlength="120" placeholder="e.g. confirm a heated shelter with authorities"></label></div><div class="field-caption">Saved locally as you type. Do not enter private addresses, phone numbers or medical information.</div>
+</article><article class="card"><div class="card-header"><div><h2>Check-in message</h2><p>Create a short message to send yourself through a trusted channel.</p></div><span class="pill blue">NOT SENT</span></div>
+<label>Status<select id="checkStatus"><option value="Safe">Safe</option><option value="Need supplies">Need supplies</option><option value="Still checking in">Still checking in</option></select></label><label class="mt">Next check-in (optional)<input type="text" maxlength="80" id="nextCheck" placeholder="e.g. 8 PM, if connected"></label>
+<div class="message" id="check-message" aria-live="polite"></div><button class="secondary full" id="copy-message">Copy check-in message</button><p class="field-caption">This does not send a message, notify authorities or monitor your safety. For immediate danger use local emergency services.</p>
+</article></div>
+<article class="card danger-zone"><div><h2>Device privacy</h2><p>Plans are saved in this browser, not synced to an account. Export files may contain what you entered. Anyone using this browser profile may see them.</p></div><button class="secondary danger" id="reset">Clear local plan</button></article>
+</section>
+<section id="drill" class="page" hidden>
+<div class="headline"><div><div class="eyebrow petrol">PRACTICE</div><h1>Storm drill</h1><p>A short interactive exercise to rehearse decisions before a storm.</p></div><span class="pill blue">FICTIONAL SCENARIOS</span></div>
+<article class="card"><div class="card-header"><div><h2>Choose a scenario</h2><p>Each scenario gives you three decisions and explains the safer choice.</p></div></div><div id="scenario-options" class="scenario-options"></div></article>
+<article class="card drill-card" id="drill-panel" aria-live="polite"></article>
+</section>
+<section id="guide" class="page" hidden>
+<div class="headline"><div><div class="eyebrow petrol">REFERENCE</div><h1>Winter safety guide</h1><p>Official-source-based reminders, available alongside your plan even offline.</p></div></div>
+<div class="guide-grid">
+<article class="card"><div class="guide-icon">❄</div><h2>Before a winter storm</h2><ul><li>Follow local warnings and register for official community alerts.</li><li>Prepare supplies for several days, including heat, light and communication backups.</li><li>Plan for pets and people with additional support needs.</li><li>Arrange a safe heated fallback location before conditions worsen.</li></ul></article>
+<article class="card"><div class="guide-icon">⚡</div><h2>Power and heating</h2><ul><li>Never use a gas stove or oven to heat a home.</li><li>Use generators outdoors, at least 20 feet (about 6 metres) from building openings.</li><li>Use battery lights rather than candles when possible.</li><li>Discuss medical-device backup power with your provider in advance.</li></ul></article>
+<article class="card"><div class="guide-icon">▣</div><h2>Communication</h2><ul><li>Keep phones and backup batteries charged.</li><li>Use a battery-powered radio for official updates if internet service fails.</li><li>Check on others only when it is safe.</li><li>Use agreed check-in arrangements and keep a paper copy of your plan.</li></ul></article>
+<article class="card"><div class="guide-icon">!</div><h2>Immediate danger</h2><ul><li>Contact local emergency services if someone is in immediate danger.</li><li>Do not rely on this app for diagnosis, evacuation routing or live alerts.</li><li>Follow instructions from local officials before travelling or evacuating.</li></ul></article>
+</div>
+<article class="card"><h2>Sources & limitations</h2><p>This is an independent educational prototype, not a government or emergency agency. It does not track storms, check shelter availability, send messages or dispatch help. Source links require internet access.</p><div class="source-links"><a target="_blank" rel="noopener noreferrer" href="https://www.ready.gov/winter-weather">FEMA · Winter weather</a><a target="_blank" rel="noopener noreferrer" href="https://www.ready.gov/kit">FEMA · Emergency kit</a><a target="_blank" rel="noopener noreferrer" href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html">Red Cross · Power outages</a><a target="_blank" rel="noopener noreferrer" href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm.html">Red Cross · Winter storm safety</a></div></article>
+</section>
+<footer><span>FrostLink · Winterfest prototype</span><span>Local-first · No tracking · No live emergency data</span></footer>
+</main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
